@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Louis Group · 出勤打卡</title>
+
+<!-- ============ PWA / 加到主畫面 設定 ============ -->
+<meta name="theme-color" content="#14213D" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Louis 打卡" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<link rel="manifest" href='data:application/json,{"name":"Louis Group 出勤打卡","short_name":"Louis 打卡","display":"standalone","background_color":"%2314213D","theme_color":"%2314213D","start_url":".","icons":[{"src":"data:image/png;base64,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","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}' />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#14213D; --ink-2:#1f2d4d;
+    --cream:#FAF8F4; --cream-2:#F1ECE2;
+    --brass:#C99A4B; --brass-deep:#A87B30;
+    --forest:#2E6B4F; --forest-soft:#E4EFE9;
+    --terra:#B5562E; --terra-soft:#F6E7DF;
+    --line:rgba(20,33,61,.12);
+    --shadow:0 18px 40px -22px rgba(20,33,61,.55);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 80% at 50% -10%, #1c2c4e 0%, var(--ink) 55%) fixed;
+    min-height:100dvh;
+    display:flex; justify-content:center;
+    padding:max(20px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));
+  }
+  .wrap{width:100%;max-width:430px;display:flex;flex-direction:column;gap:18px}
+
+  /* ---- header ---- */
+  header{display:flex;align-items:center;justify-content:space-between;color:var(--cream)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mark{width:34px;height:34px;border-radius:9px;border:1.5px solid var(--brass);
+    display:grid;place-items:center;flex:none}
+  .brand .mark span{width:11px;height:11px;border-radius:50% 50% 50% 0;background:var(--brass);transform:rotate(-45deg)}
+  .brand .t1{font-family:"Noto Serif TC",serif;font-weight:700;letter-spacing:.06em;font-size:15px;line-height:1}
+  .brand .t2{font-size:11px;letter-spacing:.22em;color:var(--brass);margin-top:3px}
+  .lang{display:flex;border:1px solid rgba(201,154,75,.5);border-radius:999px;overflow:hidden;font-size:12.5px}
+  .lang button{background:none;border:none;color:var(--cream);padding:6px 11px;font:inherit;cursor:pointer;font-weight:500}
+  .lang button.on{background:var(--brass);color:var(--ink);font-weight:700}
+
+  /* ---- clock card ---- */
+  .card{background:var(--cream);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .clock{padding:26px 22px 22px;text-align:center;position:relative}
+  .clock .date{font-size:13px;letter-spacing:.04em;color:#5b647a;font-weight:500}
+  .clock .time{font-family:"Noto Serif TC",serif;font-weight:700;font-size:54px;line-height:1.02;margin:4px 0 2px;
+    font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .clock .tz{font-size:12px;color:#828ba0;letter-spacing:.05em}
+  .statusbar{margin:16px 14px 0;border-top:1px solid var(--line);padding-top:14px;
+    display:flex;align-items:center;gap:10px;justify-content:center;font-size:13.5px;color:var(--ink);min-height:22px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#b9bfca;flex:none}
+  .dot.ok{background:var(--forest)} .dot.warn{background:var(--terra)} .dot.live{background:var(--brass);animation:pulse 1.3s infinite}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+
+  /* ---- buttons ---- */
+  .actions{padding:6px 18px 20px;display:grid;gap:12px}
+  .btn{appearance:none;border:none;font:inherit;cursor:pointer;border-radius:15px;
+    padding:18px;font-size:18px;font-weight:700;letter-spacing:.02em;display:flex;
+    align-items:center;justify-content:center;gap:10px;transition:transform .08s ease,filter .15s ease}
+  .btn:active{transform:translateY(1px) scale(.997)}
+  .btn:disabled{filter:grayscale(.4) opacity(.55);cursor:default}
+  .btn-in{background:var(--ink);color:var(--cream)}
+  .btn-in:hover{background:var(--ink-2)}
+  .btn-out{background:var(--cream);color:var(--ink);border:1.5px solid var(--ink)}
+  .btn .ico{font-size:19px}
+  .btn:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+
+  /* ---- identity row ---- */
+  .who{display:flex;align-items:center;justify-content:space-between;color:var(--cream);
+    font-size:13px;padding:0 4px}
+  .who b{font-weight:700}
+  .who button{background:none;border:none;color:var(--brass);font:inherit;cursor:pointer;text-decoration:underline;font-weight:500}
+
+  /* ---- seal / confirmation ---- */
+  .seal-overlay{position:fixed;inset:0;background:rgba(12,20,38,.62);backdrop-filter:blur(3px);
+    display:none;place-items:center;padding:24px;z-index:40}
+  .seal-overlay.show{display:grid}
+  .seal-card{background:var(--cream);border-radius:22px;max-width:360px;width:100%;
+    padding:30px 26px 24px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .seal{width:150px;height:150px;margin:4px auto 14px;border-radius:50%;display:grid;place-items:center;
+    border:3px solid var(--brass);color:var(--ink);position:relative}
+  .seal::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(201,154,75,.55)}
+  .seal .k{font-family:"Noto Serif TC",serif;font-weight:700;font-size:30px;line-height:1}
+  .seal .sub{font-size:11px;letter-spacing:.2em;margin-top:5px;color:var(--brass-deep);font-weight:700}
+  .stamp-in .seal{animation:stamp .5s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes stamp{0%{transform:scale(1.5) rotate(-8deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(0)}}
+  .seal-card h3{font-family:"Noto Serif TC",serif;margin:2px 0 4px;font-size:21px}
+  .rcpt{margin:14px 0 4px;border-top:1px dashed var(--line);padding-top:14px;text-align:left;font-size:14px;display:grid;gap:9px}
+  .rcpt .r{display:flex;justify-content:space-between;gap:14px}
+  .rcpt .r span{color:#6c7689} .rcpt .r b{font-weight:700;text-align:right}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
+  .pill.ok{background:var(--forest-soft);color:var(--forest)}
+  .pill.warn{background:var(--terra-soft);color:var(--terra)}
+  .seal-card .done{margin-top:18px;width:100%;background:var(--ink);color:var(--cream);border:none;
+    border-radius:13px;padding:15px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+
+  /* ---- toast & banners ---- */
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:12px;font-size:14px;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90%}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast.err{background:var(--terra)}
+  .setup{background:var(--terra-soft);color:var(--terra);border-radius:12px;padding:12px 14px;
+    font-size:13px;line-height:1.5;display:none}
+  .setup.show{display:block}
+
+  /* ---- name dialog ---- */
+  .modal{position:fixed;inset:0;background:rgba(12,20,38,.62);backdrop-filter:blur(3px);
+    display:none;place-items:center;padding:24px;z-index:60}
+  .modal.show{display:grid}
+  .modal .box{background:var(--cream);border-radius:20px;max-width:360px;width:100%;padding:26px 24px}
+  .modal h3{font-family:"Noto Serif TC",serif;margin:0 0 6px;font-size:20px}
+  .modal p{margin:0 0 16px;font-size:13.5px;color:#5b647a;line-height:1.5}
+  .modal label{display:block;font-size:12.5px;font-weight:700;margin:12px 0 6px}
+  .modal input{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fff}
+  .modal input:focus{outline:none;border-color:var(--brass)}
+  .modal .save{margin-top:20px;width:100%;background:var(--ink);color:var(--cream);border:none;
+    border-radius:13px;padding:15px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+  .spin{width:18px;height:18px;border:2.5px solid rgba(250,248,244,.35);border-top-color:var(--cream);
+    border-radius:50%;animation:rot .7s linear infinite;display:inline-block}
+  .btn-out .spin{border-color:rgba(20,33,61,.25);border-top-color:var(--ink)}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark"><span></span></div>
+      <div><div class="t1">LOUIS GROUP</div><div class="t2" data-i="firmtag">法律事務所</div></div>
+    </div>
+    <div class="lang">
+      <button id="lz" class="on" onclick="setLang('zh')">中</button>
+      <button id="le" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <div id="setup" class="setup"></div>
+
+  <div class="card">
+    <div class="clock">
+      <div class="date" id="date">—</div>
+      <div class="time" id="time">--:--</div>
+      <div class="tz" id="tz"></div>
+      <div class="statusbar"><span class="dot" id="sdot"></span><span id="stext" data-i="tapToLocate">按下按鈕即可定位打卡</span></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-in"  id="bin"  onclick="punch('in')"><span class="ico">▾</span><span data-i="clockIn">上班打卡</span></button>
+      <button class="btn btn-out" id="bout" onclick="punch('out')"><span class="ico">▴</span><span data-i="clockOut">下班打卡</span></button>
+    </div>
+  </div>
+
+  <div class="who">
+    <div><span data-i="hello">您好</span>，<b id="whoName">—</b></div>
+    <button onclick="openName()" data-i="changeName">變更</button>
+  </div>
+</div>
+
+<!-- seal confirmation -->
+<div class="seal-overlay" id="sealOv">
+  <div class="seal-card" id="sealCard">
+    <div class="seal"><div><div class="k" id="sealK">在</div><div class="sub" id="sealSub">RECORDED</div></div></div>
+    <h3 id="sealTitle">打卡成功</h3>
+    <div class="rcpt">
+      <div class="r"><span data-i="rName">姓名</span><b id="rName">—</b></div>
+      <div class="r"><span data-i="rTime">時間</span><b id="rTime">—</b></div>
+      <div class="r"><span data-i="rLoc">地點</span><b id="rLoc">—</b></div>
+      <div class="r"><span data-i="rStatus">狀態</span><b id="rStatus">—</b></div>
+    </div>
+    <button class="done" onclick="closeSeal()" data-i="done">完成</button>
+  </div>
+</div>
+
+<!-- name dialog -->
+<div class="modal" id="nameModal">
+  <div class="box">
+    <h3 data-i="nmTitle">設定您的身分</h3>
+    <p data-i="nmDesc">第一次使用請填寫，之後這支手機會自動記住。</p>
+    <label data-i="nmName">姓名（必填）</label>
+    <input id="inName" autocomplete="name" />
+    <label data-i="nmEmail">Email（選填，方便對帳）</label>
+    <input id="inEmail" type="email" autocomplete="email" />
+    <button class="save" onclick="saveName()" data-i="nmSave">儲存</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ==================================================================== *
+ *  ▼▼▼  您只需要修改這一段 CONFIG（共 3 個地方）  ▼▼▼
+ * ==================================================================== */
+const CONFIG = {
+  // 1) 部署 Apps Script 後拿到的網址（步驟二會取得），貼在這裡：
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwPzXJ_Y8wEDCBlDYvJUoOpokt7aw5JW7OitMHvz-XMAxlWT250qlChvnizGMCwas10/exec",
+
+  // 2) 自訂一組通關密語，要和 Code.gs 裡的 SHARED_SECRET 完全一樣：
+  SHARED_SECRET: "123456789",
+
+  // 3) 您各分所的座標與允許半徑（公尺）。可自由增減：
+  OFFICES: [
+    { zh:"台北辦公室", en:"Taipei Office",  lat:25.042966, lng:121.527078, radius:200 },
+    { zh:"曼谷辦公室", en:"Bangkok Office", lat:13.756331, lng:100.501762, radius:200 },
+    { zh:"河內辦公室", en:"Hanoi Office",   lat:21.027764, lng:105.834160, radius:200 },
+  ],
+
+  // 範圍外是否仍可打卡？true=可（記為「外勤」）；false=禁止
+  ALLOW_OUT_OF_RANGE: true,
+};
+/* ==================================================================== *
+ *  ▲▲▲  以下程式不需要修改  ▲▲▲
+ * ==================================================================== */
+
+const I18N = {
+  zh:{ firmtag:"法律事務所", tapToLocate:"按下按鈕即可定位打卡", clockIn:"上班打卡", clockOut:"下班打卡",
+    hello:"您好", changeName:"變更", done:"完成", rName:"姓名", rTime:"時間", rLoc:"地點", rStatus:"狀態",
+    nmTitle:"設定您的身分", nmDesc:"第一次使用請填寫，之後這支手機會自動記住。", nmName:"姓名（必填）",
+    nmEmail:"Email（選填，方便對帳）", nmSave:"儲存",
+    locating:"定位中…", inRange:"在範圍內", outRange:"範圍外（外勤）", saved:"打卡成功",
+    okIn:"上班打卡成功", okOut:"下班打卡成功", stampIn:"在", stampOut:"退",
+    errLoc:"無法取得定位，請到手機設定開啟定位權限後再試一次。",
+    errDeny:"定位權限被拒。請允許此頁面使用您的位置。", errSend:"已定位，但儲存失敗，請檢查網路後重試。",
+    errCfg:"系統尚未設定後端網址，請聯絡管理員。", needName:"請先填寫姓名。",
+    setup:"⚠ 尚未設定 SCRIPT_URL。請開啟 index.html，把 Apps Script 網址貼進 CONFIG.SCRIPT_URL。" },
+  en:{ firmtag:"LAW FIRM", tapToLocate:"Tap a button to locate and record", clockIn:"Clock in", clockOut:"Clock out",
+    hello:"Hi", changeName:"Change", done:"Done", rName:"Name", rTime:"Time", rLoc:"Location", rStatus:"Status",
+    nmTitle:"Set up your identity", nmDesc:"Fill this in on first use; this phone will remember it.", nmName:"Name (required)",
+    nmEmail:"Email (optional, for reconciliation)", nmSave:"Save",
+    locating:"Locating…", inRange:"In range", outRange:"Out of range (remote)", saved:"Recorded",
+    okIn:"Clocked in", okOut:"Clocked out", stampIn:"IN", stampOut:"OUT",
+    errLoc:"Couldn't get your location. Turn on location permission and try again.",
+    errDeny:"Location permission denied. Please allow this page to use your location.", errSend:"Located, but saving failed. Check your connection and retry.",
+    errCfg:"Backend URL is not set yet. Contact your administrator.", needName:"Please enter your name first.",
+    setup:"⚠ SCRIPT_URL is not set. Open index.html and paste your Apps Script URL into CONFIG.SCRIPT_URL." },
+};
+
+let LANG = localStorage.getItem("louis_lang") || "zh";
+const $ = id => document.getElementById(id);
+const T = k => (I18N[LANG][k] ?? k);
+
+function applyLang(){
+  document.documentElement.lang = LANG==="zh" ? "zh-Hant" : "en";
+  document.querySelectorAll("[data-i]").forEach(el=>{ el.textContent = T(el.dataset.i); });
+  $("lz").classList.toggle("on", LANG==="zh"); $("le").classList.toggle("on", LANG==="en");
+  $("whoName").textContent = localStorage.getItem("louis_name") || "—";
+  if($("setup").classList.contains("show")) $("setup").textContent = T("setup");
+  tickClock();
+}
+function setLang(l){ LANG=l; localStorage.setItem("louis_lang",l); applyLang(); }
+
+/* ---------- live clock ---------- */
+function tickClock(){
+  const now=new Date();
+  const loc = LANG==="zh" ? "zh-TW" : "en-GB";
+  $("time").textContent = now.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit",hour12:false});
+  $("date").textContent = now.toLocaleDateString(loc,{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+  const off=-now.getTimezoneOffset()/60;
+  $("tz").textContent = "GMT"+(off>=0?"+":"")+off;
+}
+setInterval(tickClock,1000);
+
+/* ---------- geofence math ---------- */
+function distanceMeters(a,b,c,d){
+  const R=6371000, r=x=>x*Math.PI/180;
+  const dLat=r(c-a), dLon=r(d-b);
+  const h=Math.sin(dLat/2)**2 + Math.cos(r(a))*Math.cos(r(c))*Math.sin(dLon/2)**2;
+  return Math.round(2*R*Math.asin(Math.sqrt(h)));
+}
+function nearestOffice(lat,lng){
+  let best=null;
+  for(const o of CONFIG.OFFICES){
+    const dist=distanceMeters(lat,lng,o.lat,o.lng);
+    if(!best||dist<best.dist) best={office:o, dist, inRange:dist<=o.radius};
+  }
+  return best;
+}
+
+/* ---------- name ---------- */
+function openName(){
+  $("inName").value=localStorage.getItem("louis_name")||"";
+  $("inEmail").value=localStorage.getItem("louis_email")||"";
+  $("nameModal").classList.add("show");
+}
+function saveName(){
+  const n=$("inName").value.trim();
+  if(!n){ $("inName").focus(); return; }
+  localStorage.setItem("louis_name",n);
+  localStorage.setItem("louis_email",$("inEmail").value.trim());
+  $("nameModal").classList.remove("show");
+  applyLang();
+}
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg,isErr){
+  const el=$("toast"); el.textContent=msg; el.classList.toggle("err",!!isErr);
+  el.classList.add("show"); clearTimeout(toastT);
+  toastT=setTimeout(()=>el.classList.remove("show"),3200);
+}
+
+/* ---------- the main punch flow ---------- */
+let busy=false;
+function setStatus(text,cls){ $("stext").textContent=text; $("sdot").className="dot"+(cls?" "+cls:""); }
+
+function punch(action){
+  if(busy) return;
+  if(CONFIG.SCRIPT_URL.indexOf("PASTE_YOUR")===0){ toast(T("errCfg"),true); return; }
+  const name=localStorage.getItem("louis_name");
+  if(!name){ openName(); toast(T("needName"),true); return; }
+  if(!navigator.geolocation){ toast(T("errLoc"),true); return; }
+
+  busy=true;
+  const btn = action==="in"?$("bin"):$("bout");
+  const label = btn.querySelector("[data-i]"); const original=label.textContent;
+  btn.disabled=true; $("bin").disabled=true; $("bout").disabled=true;
+  label.innerHTML='<span class="spin"></span>';
+  setStatus(T("locating"),"live");
+
+  navigator.geolocation.getCurrentPosition(
+    async pos=>{
+      const {latitude:lat,longitude:lng,accuracy}=pos.coords;
+      const near=nearestOffice(lat,lng);
+      const inRange=near.inRange;
+      if(!inRange && !CONFIG.ALLOW_OUT_OF_RANGE){
+        finishUI(); setStatus(T("outRange"),"warn");
+        toast(LANG==="zh"?"您不在任何辦公室範圍內，無法打卡。":"You are not within any office range.",true);
+        return;
+      }
+      const officeName = LANG==="zh"?near.office.zh:near.office.en;
+      const now=new Date();
+      const payload={
+        secret:CONFIG.SHARED_SECRET, name, email:localStorage.getItem("louis_email")||"",
+        action, localTime:now.toLocaleString(LANG==="zh"?"zh-TW":"en-GB"),
+        iso:now.toISOString(), tz:"GMT"+(-now.getTimezoneOffset()/60),
+        office:inRange?(LANG==="zh"?near.office.zh:near.office.en):"", officeNearest:near.office.zh,
+        inRange, distance:near.dist, lat, lng, accuracy:Math.round(accuracy),
+        lang:LANG, ua:navigator.userAgent
+      };
+      try{
+        const res=await fetch(CONFIG.SCRIPT_URL,{method:"POST",body:JSON.stringify(payload)});
+        let ok=true; try{ const j=await res.json(); ok=j.ok!==false; }catch(e){}
+        finishUI();
+        if(ok){ showSeal(action,name,now,inRange?officeName:(LANG==="zh"?"外勤":"Remote"),inRange,near.dist); }
+        else { toast(T("errSend"),true); setStatus(T(inRange?"inRange":"outRange"),inRange?"ok":"warn"); }
+      }catch(err){
+        finishUI(); toast(T("errSend"),true); setStatus(T(inRange?"inRange":"outRange"),inRange?"ok":"warn");
+      }
+    },
+    err=>{
+      finishUI();
+      toast(err.code===1?T("errDeny"):T("errLoc"),true);
+      setStatus(T("tapToLocate"),"");
+    },
+    {enableHighAccuracy:true,timeout:12000,maximumAge:0}
+  );
+
+  function finishUI(){
+    busy=false; $("bin").disabled=false; $("bout").disabled=false;
+    label.textContent=original;
+  }
+}
+
+/* ---------- seal confirmation ---------- */
+function showSeal(action,name,date,locName,inRange,dist){
+  setStatus(T(inRange?"inRange":"outRange"),inRange?"ok":"warn");
+  $("sealK").textContent = action==="in"?T("stampIn"):T("stampOut");
+  $("sealSub").textContent = action==="in"?"CLOCK IN":"CLOCK OUT";
+  $("sealTitle").textContent = action==="in"?T("okIn"):T("okOut");
+  $("rName").textContent=name;
+  $("rTime").textContent=date.toLocaleTimeString(LANG==="zh"?"zh-TW":"en-GB",{hour:"2-digit",minute:"2-digit",hour12:false});
+  $("rLoc").textContent=locName;
+  $("rStatus").innerHTML = inRange
+    ? '<span class="pill ok">● '+T("inRange")+'</span>'
+    : '<span class="pill warn">● '+T("outRange")+' · '+dist+'m</span>';
+  const ov=$("sealOv"), card=$("sealCard");
+  ov.classList.add("show"); card.classList.remove("stamp-in"); void card.offsetWidth; card.classList.add("stamp-in");
+  toast(T("saved"));
+}
+function closeSeal(){ $("sealOv").classList.remove("show"); }
+
+/* ---------- init ---------- */
+(function init(){
+  if(CONFIG.SCRIPT_URL.indexOf("PASTE_YOUR")===0){ $("setup").textContent=T("setup"); $("setup").classList.add("show"); }
+  applyLang();
+  if(!localStorage.getItem("louis_name")) openName();
+})();
+</script>
+</body>
+</html>
